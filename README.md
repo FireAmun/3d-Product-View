@@ -1,59 +1,172 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# View360 - 360° Product Viewer SaaS
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/Tailwind-3.x-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/Alpine.js-3.x-8BC0D0?style=for-the-badge&logo=alpinedotjs&logoColor=white" alt="Alpine.js">
+  <img src="https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
 </p>
 
-## About Laravel
+A modern SaaS application for creating interactive 360° product viewers. Upload product images, and View360 generates embeddable, shareable 360° spin views perfect for e-commerce, product showcases, and portfolios.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **📸 Easy Image Upload** - Drag & drop multiple images with real-time progress tracking
+- **🔄 360° Viewer** - Smooth, interactive product rotation with mouse/touch controls
+- **📱 Mobile Optimized** - Pinch-to-zoom, momentum scrolling, and touch gestures
+- **🔗 Shareable Links** - Public viewer URLs for each product
+- **📋 Embed Code** - Ready-to-use iframe embed code for websites
+- **⌨️ Keyboard Shortcuts** - Arrow keys, space, +/- for zoom, F for fullscreen
+- **🌙 Dark Theme** - Modern, sleek UI with glassmorphism effects
+- **⚡ Image Optimization** - Automatic WebP conversion and resizing
+- **📊 View Analytics** - Track views and engagement per product
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Quick Start
 
-## Learning Laravel
+### Prerequisites
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.2+
+- Composer
+- Node.js & npm
+- SQLite (default) or MySQL
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Installation
 
-## Laravel Sponsors
+```bash
+# Clone the repository
+git clone https://github.com/FireAmun/3d-Product-View.git
+cd 3d-Product-View
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# Install PHP dependencies
+composer install
 
-### Premium Partners
+# Install Node dependencies
+npm install
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Copy environment file
+cp .env.example .env
 
-## Contributing
+# Generate application key
+php artisan key:generate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Run migrations
+php artisan migrate
 
-## Code of Conduct
+# Create storage symlinks
+php artisan storage:link
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Build assets
+npm run build
 
-## Security Vulnerabilities
+# Start the development server
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Running the Queue Worker
 
-## License
+For image processing to work, run the queue worker:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan queue:work
+```
+
+## 🎮 Usage
+
+1. **Register/Login** - Create an account or log in
+2. **Create Product** - Enter product name and description
+3. **Upload Images** - Upload 8-72 images taken around the product
+4. **Generate Viewer** - Click "Generate 360° Viewer" to process images
+5. **Share** - Copy the public link or embed code
+
+### Keyboard Shortcuts (in Viewer)
+
+| Key | Action |
+|-----|--------|
+| `←` `→` | Rotate left/right |
+| `Space` | Toggle auto-rotate |
+| `+` `-` | Zoom in/out |
+| `F` | Toggle fullscreen |
+| `?` | Show help |
+| `Esc` | Exit fullscreen |
+
+## 🛠️ Tech Stack
+
+- **Backend**: Laravel 12.x
+- **Frontend**: Blade, Tailwind CSS, Alpine.js
+- **Database**: SQLite (dev) / MySQL (prod)
+- **Queue**: Database driver
+- **Storage**: Local (dev) / Cloudflare R2 (prod)
+- **Image Processing**: Intervention Image
+
+## 📁 Project Structure
+
+```
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── DashboardController.php
+│   │   ├── ProductController.php
+│   │   └── ViewerController.php
+│   ├── Jobs/
+│   │   └── ProcessProductImages.php
+│   ├── Models/
+│   │   ├── Product.php
+│   │   ├── ProductImage.php
+│   │   └── ViewAnalytic.php
+│   └── Policies/
+│       └── ProductPolicy.php
+├── config/
+│   └── viewer.php          # 360° viewer settings
+├── public/
+│   └── js/viewer360.js     # Interactive viewer script
+├── resources/views/
+│   ├── dashboard.blade.php
+│   ├── products/           # Product CRUD views
+│   └── viewer/             # Public viewer pages
+└── routes/
+    └── web.php
+```
+
+## ⚙️ Configuration
+
+### Viewer Settings (`config/viewer.php`)
+
+```php
+'image' => [
+    'min_count' => 8,      // Minimum images for 360° view
+    'max_count' => 72,     // Maximum images allowed
+    'max_size' => 10240,   // Max file size in KB
+],
+'optimization' => [
+    'max_width' => 1920,
+    'max_height' => 1920,
+    'quality' => 85,
+    'convert_to_webp' => true,
+],
+```
+
+### Cloudflare R2 (Production)
+
+Add to `.env`:
+
+```env
+R2_ACCESS_KEY_ID=your_access_key
+R2_SECRET_ACCESS_KEY=your_secret_key
+R2_BUCKET=your_bucket_name
+R2_ENDPOINT=https://your-account-id.r2.cloudflarestorage.com
+R2_URL=https://your-cdn-domain.com
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 🙏 Acknowledgments
+
+- [Laravel](https://laravel.com) - The PHP framework
+- [Tailwind CSS](https://tailwindcss.com) - Utility-first CSS
+- [Alpine.js](https://alpinejs.dev) - Lightweight JS framework
+- [Intervention Image](https://image.intervention.io) - Image processing
